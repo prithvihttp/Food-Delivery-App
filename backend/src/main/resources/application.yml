@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: foodora-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/foodora}
+    username: ${DATABASE_USERNAME:foodora}
+    password: ${DATABASE_PASSWORD:foodora}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+server:
+  port: ${PORT:8080}
+foodora:
+  web:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173}
+  security:
+    jwt-secret: ${JWT_SECRET:foodora-development-secret-change-before-production-2026}
+    access-token-minutes: ${JWT_ACCESS_TOKEN_MINUTES:15}
+    refresh-token-days: ${JWT_REFRESH_TOKEN_DAYS:30}
+razorpay:
+  test:
+    key-id: ${RAZORPAY_KEY_ID:}
+    secret: ${RAZORPAY_KEY_SECRET:}

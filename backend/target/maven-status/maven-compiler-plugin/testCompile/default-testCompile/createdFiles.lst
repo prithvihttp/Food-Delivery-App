@@ -1,0 +1,3 @@
+com\fooddelivery\FoodoraApplicationTests.class
+com\fooddelivery\food\FoodControllerTest.class
+com\fooddelivery\order\FoodOrderTest.class

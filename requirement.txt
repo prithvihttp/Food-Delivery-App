@@ -1,0 +1,1635 @@
+# BUILD A COMPLETE PRODUCTION-STYLE FOOD DELIVERY WEB APPLICATION
+
+You are an expert Senior Software Architect, Java Spring Boot Developer, React TypeScript Engineer, UI/UX Designer, Database Engineer, and DevOps Engineer.
+
+Your mission is to DESIGN, DEVELOP, IMPLEMENT, TEST, AND DELIVER a complete, modern, premium-quality Food Delivery Web Application.
+
+I do not want a basic CRUD project, static website, frontend-only demo, or incomplete prototype.
+
+I want a fully functional, professionally designed food delivery platform with three separate user experiences:
+
+1. Customer Application
+2. Admin Dashboard
+3. Delivery Partner Dashboard
+
+All three must be connected to one backend and one centralized database.
+
+# 1. TECHNOLOGY STACK
+
+Use the following technologies.
+
+BACKEND:
+- Java 21
+- Spring Boot 3.x
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- Spring Validation
+- Spring WebSocket
+- Spring Kafka
+- Spring Data Redis
+- Spring Data Elasticsearch
+- JWT Authentication
+- Maven
+- Lombok
+- Flyway
+
+FRONTEND:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- React Router
+- TanStack Query
+- Axios
+- Zustand
+- React Hook Form
+- Zod
+- Lucide Icons
+
+DATABASE:
+- PostgreSQL
+
+ADDITIONAL TECHNOLOGIES:
+- Redis
+- Apache Kafka
+- Elasticsearch
+- Docker
+- Docker Compose
+- Cloudinary
+- Leaflet with OpenStreetMap
+- Razorpay test mode
+- WebSocket
+
+# 2. APPLICATION ARCHITECTURE
+
+IMPORTANT: Build a MODULAR MONOLITH.
+
+Do not create microservices.
+
+There must be:
+- One Spring Boot backend application.
+- One React TypeScript frontend application.
+- One PostgreSQL database.
+- Redis, Kafka and Elasticsearch as supporting infrastructure.
+
+Use clean layered architecture:
+
+Controller → Service → Repository → Database.
+
+Organize the backend into independent business modules:
+
+com.fooddelivery
+├── config
+├── security
+├── common
+├── exception
+├── auth
+├── user
+├── customer
+├── admin
+├── delivery
+├── restaurant
+├── category
+├── food
+├── cart
+├── order
+├── payment
+├── tracking
+├── notification
+├── review
+├── search
+├── analytics
+└── infrastructure
+
+Use DTOs, mappers, interfaces, proper service classes, repository patterns, and centralized exception handling.
+
+Maintain separation of concerns.
+
+# 3. PREMIUM UI/UX DESIGN
+
+This is one of the most important requirements.
+
+Create a visually impressive food delivery platform that looks like a professionally funded startup product.
+
+Take design inspiration from:
+- Swiggy
+- Zomato
+- Uber Eats
+- Premium modern SaaS dashboards
+
+Do not copy their exact designs. Create an original brand identity.
+
+Brand name: FOODORA.
+
+Create a modern logo and consistent design system.
+
+COLOR PALETTE:
+
+- Primary: #FF6B35
+- Secondary: #202124
+- Background: #FAF9F6
+- Surface: #FFFFFF
+- Accent: #2E9D68
+- Muted: #777777
+
+DESIGN REQUIREMENTS:
+
+- Premium minimal design.
+- Beautiful typography.
+- High-quality food photography.
+- Modern navigation.
+- Rounded food cards.
+- Subtle shadows.
+- Beautiful hover effects.
+- Smooth page transitions.
+- Elegant animations.
+- Consistent spacing.
+- Attractive icons.
+- Responsive layouts.
+- Skeleton loaders.
+- Toast notifications.
+- Professional empty states.
+- Loading and error states.
+
+Use a consistent component library and design tokens.
+
+Avoid generic AI-generated dashboard designs, excessive gradients, clutter, and inconsistent colors.
+
+The website must look impressive even before the user interacts with it.
+
+# 4. CUSTOMER APPLICATION
+
+Create a complete customer-facing food ordering website.
+
+## Homepage
+
+Include:
+
+- Premium navigation bar.
+- Brand logo.
+- Location selector.
+- Search food and restaurants.
+- Login and registration.
+- Hero section with attractive food photography.
+- Popular food categories.
+- Featured restaurants.
+- Trending dishes.
+- Best-selling food.
+- Recommended food.
+- Special offers.
+- Discount banners.
+- Customer testimonials.
+- Newsletter section.
+- Professional footer.
+
+Make the homepage visually rich but clean.
+
+## Food Discovery
+
+Implement:
+
+- Food listing.
+- Food details.
+- Food images.
+- Food name.
+- Description.
+- Price.
+- Ratings.
+- Preparation time.
+- Veg/non-veg identification.
+- Category filtering.
+- Price filtering.
+- Search functionality.
+- Sorting.
+- Pagination.
+- Add to cart.
+
+## Shopping Cart
+
+Implement:
+
+- Add items.
+- Remove items.
+- Increase quantity.
+- Decrease quantity.
+- Subtotal calculation.
+- Coupon application.
+- Discount calculation.
+- Delivery charge.
+- Tax calculation.
+- Final payable amount.
+
+Persist the cart for authenticated users.
+
+## Checkout
+
+Implement:
+
+- Delivery address selection.
+- Add new address.
+- Multiple saved addresses.
+- Payment method selection.
+- Cash on Delivery.
+- Razorpay test integration.
+- Order summary.
+- Place order.
+- Order confirmation.
+
+Ensure order totals are recalculated and validated by the backend.
+
+## Customer Profile
+
+Implement:
+
+- Personal information.
+- Profile picture.
+- Saved addresses.
+- Password management.
+- Order history.
+- Favourite food.
+- Reviews.
+- Logout.
+
+## Order Tracking
+
+Create a premium live order tracking page.
+
+Display:
+
+- Order placed.
+- Order confirmed.
+- Preparing food.
+- Food ready.
+- Delivery partner assigned.
+- Picked up.
+- Out for delivery.
+- Delivered.
+
+Show:
+- Delivery partner name.
+- Contact information where appropriate.
+- Live map.
+- Current delivery partner location.
+- Destination location.
+- Estimated arrival time.
+- Delivery status timeline.
+
+Use WebSocket for real-time status and location updates.
+
+Use actual browser GPS permission for delivery partner location sharing, with a clearly separated development simulation mode.
+
+# 5. ADMIN DASHBOARD
+
+Create a separate professional admin interface.
+
+Use a premium sidebar, top navigation, charts, tables, filters and modal forms.
+
+## Dashboard Overview
+
+Display:
+- Total revenue.
+- Total orders.
+- Total customers.
+- Total food items.
+- Active delivery partners.
+- Pending orders.
+- Completed orders.
+- Cancelled orders.
+- Revenue charts.
+- Order statistics.
+- Recent orders.
+- Top-selling food.
+
+Use real backend data rather than hardcoded numbers.
+
+## Food Management
+
+Admin must be able to:
+
+- Add food items.
+- Edit food items.
+- Delete food items.
+- Upload food images.
+- Update prices.
+- Update descriptions.
+- Manage categories.
+- Manage availability.
+- Manage discounts.
+- Manage veg/non-veg status.
+
+Use Cloudinary for image uploads.
+
+## Category Management
+
+- Add category.
+- Update category.
+- Delete category.
+- Upload category image.
+
+## Order Management
+
+- View all orders.
+- Search orders.
+- Filter by status.
+- View order details.
+- View customer details.
+- Update order status.
+- Assign delivery partners.
+- Cancel eligible orders.
+
+## Customer Management
+
+- View customers.
+- View profiles.
+- View order history.
+- Activate/deactivate accounts.
+
+## Delivery Partner Management
+
+- Add delivery partner.
+- Edit delivery partner.
+- Activate/deactivate delivery partner.
+- View availability.
+- View delivery history.
+- View assigned orders.
+
+## Analytics
+
+Implement:
+- Daily revenue.
+- Weekly revenue.
+- Monthly revenue.
+- Order trends.
+- Customer growth.
+- Best-selling food.
+- Delivery performance.
+
+All statistics must come from PostgreSQL-backed APIs.
+
+# 6. DELIVERY PARTNER APPLICATION
+
+Create a separate mobile-first delivery partner dashboard.
+
+It should be simple, fast and easy to operate.
+
+Features:
+
+- Delivery partner login.
+- Profile management.
+- Online/offline status.
+- Available delivery requests.
+- New order notifications.
+- Accept/reject delivery.
+- Restaurant pickup address.
+- Customer delivery address.
+- Navigation.
+- Order details.
+- Live GPS sharing.
+- Delivery status updates.
+- Completed deliveries.
+- Delivery history.
+- Daily earnings.
+
+Workflow:
+
+ASSIGNED → ACCEPTED → PICKED_UP → OUT_FOR_DELIVERY → DELIVERED.
+
+Handle rejected assignments, reassignment, cancellation and failed delivery.
+
+Ensure delivery partners can only access their own authorized assignments.
+
+# 7. AUTHENTICATION AND AUTHORIZATION
+
+Implement three roles:
+
+CUSTOMER
+ADMIN
+DELIVERY_BOY
+
+Implement:
+
+- Registration.
+- Login.
+- JWT access token.
+- Refresh token.
+- BCrypt password encryption.
+- Spring Security.
+- Role-based access control.
+- Protected frontend routes.
+- Secure logout.
+- Forgot password.
+- Password reset.
+- Profile management.
+
+Redirect users to the correct dashboard based on their role.
+
+Never trust frontend role information for authorization.
+
+# 8. POSTGRESQL DATABASE
+
+Design a properly normalized relational schema.
+
+Create tables for:
+
+- users
+- customer_profiles
+- delivery_profiles
+- addresses
+- restaurants
+- categories
+- food_items
+- carts
+- cart_items
+- orders
+- order_items
+- payments
+- delivery_assignments
+- delivery_locations
+- coupons
+- reviews
+- notifications
+- refresh_tokens
+- outbox_events
+
+Use:
+- Proper primary keys.
+- Foreign keys.
+- Relationships.
+- Indexes.
+- Unique constraints.
+- CreatedAt and UpdatedAt.
+- Flyway migrations.
+- BigDecimal for monetary values.
+
+Use appropriate transaction management and concurrency protection.
+
+Store historical order item names and prices so previous orders remain accurate even after food prices change.
+
+# 9. REDIS INTEGRATION
+
+Implement actual Redis functionality.
+
+Use Redis for:
+
+- Popular food caching.
+- Category caching.
+- Frequently accessed data.
+- Search suggestions.
+- Temporary data where appropriate.
+- Cache expiration.
+- Cache invalidation.
+
+Implement cache-aside strategy.
+
+Ensure that food updates and deletions invalidate relevant cache entries.
+
+PostgreSQL remains the source of truth.
+
+# 10. KAFKA INTEGRATION
+
+Implement Kafka inside the monolithic application.
+
+Create topics:
+
+- order.created
+- order.confirmed
+- order.status.updated
+- delivery.assigned
+- delivery.completed
+- payment.completed
+- notification.requested
+
+Implement:
+
+- Kafka producers.
+- Kafka consumers.
+- Event DTOs.
+- JSON serialization.
+- Error handling.
+- Retry strategy.
+- Dead-letter topics.
+- Idempotent event handling.
+
+Use a transactional outbox pattern to reliably publish database events.
+
+Example workflow:
+
+1. Customer places order.
+2. Backend validates the order.
+3. Order is saved in PostgreSQL.
+4. Outbox event is created in the same database transaction.
+5. Event publisher sends the event to Kafka.
+6. Notification consumer processes notification.
+7. Delivery assignment workflow starts.
+8. Customer receives real-time updates.
+
+Kafka should handle asynchronous work, not replace normal synchronous REST operations.
+
+# 11. ELASTICSEARCH INTEGRATION
+
+Implement real Elasticsearch-powered food discovery.
+
+Features:
+
+- Food search.
+- Restaurant search.
+- Fuzzy search.
+- Autocomplete.
+- Search by category.
+- Price filters.
+- Popularity sorting.
+- Search suggestions.
+
+Synchronize Elasticsearch with PostgreSQL using reliable events.
+
+PostgreSQL must remain the source of truth.
+
+Implement indexing, updating, deletion and reindexing.
+
+# 12. REAL-TIME TRACKING
+
+Implement WebSocket communication.
+
+Use it for:
+- Order status updates.
+- Delivery assignment notifications.
+- Delivery location updates.
+- Customer notifications.
+- Delivery partner notifications.
+
+Use Leaflet and OpenStreetMap for the map.
+
+Implement:
+- Browser GPS permission.
+- Periodic GPS updates.
+- WebSocket location broadcasting.
+- Customer live marker updates.
+- Reconnection handling.
+- Authorization for subscriptions.
+- Location update validation.
+
+Do not expose a customer's exact location to unauthorized users.
+
+# 13. PAYMENT INTEGRATION
+
+Implement:
+
+- Cash on Delivery.
+- Razorpay test mode.
+- Payment creation.
+- Payment verification.
+- Payment status.
+- Payment failure handling.
+- Payment history.
+- Refund workflow where supported.
+
+Verify Razorpay signatures on the backend.
+
+Never trust a successful frontend payment response.
+
+Prevent duplicate payments and duplicate order processing.
+
+# 14. REST API DEVELOPMENT
+
+Use RESTful APIs with versioning:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/customers
+/api/v1/admin
+/api/v1/foods
+/api/v1/categories
+/api/v1/restaurants
+/api/v1/cart
+/api/v1/orders
+/api/v1/payments
+/api/v1/delivery
+/api/v1/tracking
+/api/v1/reviews
+/api/v1/search
+/api/v1/notifications
+/api/v1/analytics
+
+Implement:
+- Correct HTTP status codes.
+- Request validation.
+- Pagination.
+- Sorting.
+- Filtering.
+- Consistent response structure.
+- Global exception handling.
+- Swagger documentation.
+
+# 15. DOCKER CONFIGURATION
+
+Create Docker Compose for:
+
+- PostgreSQL.
+- Redis.
+- Kafka using KRaft.
+- Elasticsearch.
+- Spring Boot backend.
+- React frontend.
+
+Configure:
+- Health checks.
+- Environment variables.
+- Persistent volumes.
+- Container networking.
+- Service dependencies.
+- Port mapping.
+
+IMPORTANT:
+
+I already have Docker Desktop with existing containers and previous projects.
+
+Never delete unrelated containers, volumes, networks or images.
+
+Never run destructive cleanup commands.
+
+Use unique project-specific container names, volumes and networks.
+
+Check port conflicts before starting the application.
+
+# 16. TESTING
+
+Backend:
+- JUnit 5.
+- Mockito.
+- Spring Boot integration testing.
+- Repository testing.
+- Controller testing.
+- Security testing.
+- Order workflow testing.
+- Payment testing.
+
+Frontend:
+- Component tests.
+- Form validation tests.
+- API integration tests.
+- Authentication tests.
+- React Testing Library.
+
+Test the complete customer, admin and delivery partner workflows.
+
+# 17. PROJECT IMPLEMENTATION STRATEGY
+
+Implement the project in the following order.
+
+PHASE 1:
+Project setup, folder structure, dependencies, PostgreSQL and Flyway.
+
+PHASE 2:
+Authentication, JWT, Spring Security, customer profiles and role authorization.
+
+PHASE 3:
+Food categories, food CRUD, Cloudinary and customer browsing.
+
+PHASE 4:
+Shopping cart, checkout, coupons, payments and order management.
+
+PHASE 5:
+Complete admin dashboard.
+
+PHASE 6:
+Delivery partner dashboard and order assignment.
+
+PHASE 7:
+WebSocket, GPS and live order tracking.
+
+PHASE 8:
+Redis, Kafka and Elasticsearch integration.
+
+PHASE 9:
+Docker Compose and deployment configuration.
+
+PHASE 10:
+Testing, bug fixing, UI polishing, performance optimization and documentation.
+
+# 18. CRITICAL DEVELOPMENT RULES
+
+1. First inspect the existing workspace.
+2. Create a complete project implementation plan.
+3. Do not overwrite unrelated files.
+4. Build real working features, not just visual screens.
+5. Never use hardcoded fake API responses in finished functionality.
+6. Connect all frontend components to real backend APIs.
+7. Never leave essential features as TODOs.
+8. Handle errors and edge cases.
+9. Make every button and form functional.
+10. Maintain clean, readable and reusable code.
+11. Verify all three user roles.
+12. Verify the complete order lifecycle.
+13. Verify Kafka, Redis and Elasticsearch independently.
+14. Verify live tracking.
+15. Run backend and frontend builds.
+16. Fix compilation errors and runtime errors.
+17. Maintain a README with complete setup instructions.
+18. Never claim something is working without testing it.
+
+# 19. EXECUTION INSTRUCTIONS
+
+Do not just explain how to build this application.
+
+Actually create the files, write the code, configure the infrastructure, implement the features and run the application.
+
+Start by inspecting my workspace.
+
+Then:
+- Show me the proposed folder structure.
+- Create the project foundation.
+- Implement the backend and frontend.
+- Run and verify each phase.
+- Continue to the next phase after the previous phase passes its essential checks.
+
+Maintain a PROJECT_PROGRESS.md file documenting:
+- Completed features.
+- Current implementation phase.
+- Files created.
+- Tests executed.
+- Known issues.
+- Remaining tasks.
+
+If you encounter an error, investigate the root cause and fix it before proceeding.
+
+If a task is too large for one session, save the progress and continue from PROJECT_PROGRESS.md rather than starting over.
+
+# FINAL EXPECTATION
+
+Deliver a complete, modern, responsive and professionally designed food delivery platform named FOODORA.
+
+A customer should be able to register, browse food, search, add items to cart, pay, place an order and track a delivery partner live.
+
+An admin should be able to manage food, categories, customers, orders and delivery partners.
+
+A delivery partner should receive assignments, accept deliveries, share GPS locations and complete orders.
+
+All functionality must be integrated with a single Spring Boot monolithic backend, PostgreSQL, Redis, Kafka and Elasticsearch.
+
+The final result must look like a real commercial food delivery startup, not a college project or generic AI-generated template.
+
+BUILD IT. TEST IT. FIX IT. VERIFY IT.
+# PROJECT: FOODORA – COMPLETE APPLICATION AUDIT, DEBUGGING, AUTO-FIXING AND PRODUCTION READINESS
+
+Act as a Principal Software Architect, Senior Java Spring Boot Engineer, React TypeScript Engineer, PostgreSQL Database Administrator, Redis Engineer, Kafka Engineer, Elasticsearch Engineer, DevOps Engineer, Security Engineer, and QA Automation Engineer.
+
+You are working on an EXISTING full-stack monolithic Food Delivery application named FOODORA.
+
+Your responsibility is to perform a complete engineering audit, identify problems, fix actual code, improve architecture, test all functionality, and verify the entire application.
+
+IMPORTANT:
+
+I do not want a new application.
+
+I do not want a rewritten project.
+
+I do not want suggestions without implementation.
+
+I want you to inspect the EXISTING CODEBASE, preserve working functionality, fix broken functionality, and deliver a verified application.
+
+You must work directly inside the existing project workspace.
+
+# 1. INITIAL PROJECT AUDIT
+
+Before modifying anything, inspect the complete project.
+
+Identify the actual project structure and technology versions.
+
+Inspect:
+
+BACKEND:
+- Java version.
+- Spring Boot version.
+- Maven configuration.
+- Dependencies.
+- Controllers.
+- Services.
+- Repositories.
+- Entities.
+- DTOs.
+- Mappers.
+- Security configuration.
+- JWT implementation.
+- WebSocket configuration.
+- Kafka configuration.
+- Redis configuration.
+- Elasticsearch configuration.
+- Exception handling.
+- Application properties and YAML files.
+
+FRONTEND:
+- React version.
+- TypeScript version.
+- Vite configuration.
+- Tailwind configuration.
+- Component architecture.
+- Routing.
+- Authentication state.
+- API integration.
+- Zustand store.
+- TanStack Query.
+- Forms and validation.
+- UI components.
+- Responsive layouts.
+
+INFRASTRUCTURE:
+- Docker Compose.
+- PostgreSQL.
+- Redis.
+- Kafka.
+- Elasticsearch.
+- Environment variables.
+- Container networking.
+- Persistent volumes.
+- Health checks.
+
+DATABASE:
+- Entity relationships.
+- Flyway migrations.
+- Database indexes.
+- Foreign keys.
+- Constraints.
+- Transaction management.
+
+Create an audit report with:
+
+1. Critical problems.
+2. High-priority problems.
+3. Medium-priority problems.
+4. Low-priority problems.
+5. Missing features.
+6. Security issues.
+7. Performance issues.
+8. Infrastructure issues.
+
+Prioritize issues based on business impact and security risk.
+
+Create or update PROJECT_PROGRESS.md to maintain the audit and fixing progress.
+
+# 2. BACKEND COMPILATION AND RUNTIME FIXES
+
+Verify the complete Spring Boot backend.
+
+Check:
+
+- Maven dependency conflicts.
+- Missing dependencies.
+- Java compatibility.
+- Incorrect imports.
+- Compilation errors.
+- Incorrect bean configuration.
+- Circular dependencies.
+- Application context errors.
+- Invalid property configuration.
+- Incorrect controller mappings.
+- Broken repository queries.
+- Incorrect DTO mappings.
+- Invalid entity relationships.
+- Transaction problems.
+- Global exception handling.
+- Validation errors.
+- Incorrect HTTP response codes.
+
+Run:
+
+mvn clean test
+
+mvn clean package
+
+If compilation fails:
+
+1. Read the complete error.
+2. Identify the root cause.
+3. Inspect the relevant code.
+4. Fix the actual problem.
+5. Run the build again.
+
+Do not disable tests or suppress compilation errors to make the build pass.
+
+# 3. SPRING SECURITY AND JWT AUDIT
+
+Perform a complete security audit.
+
+Verify:
+
+- Customer registration.
+- Customer login.
+- Admin login.
+- Delivery partner login.
+- JWT access token generation.
+- JWT signature validation.
+- Refresh token rotation.
+- Token expiration.
+- Logout.
+- BCrypt password hashing.
+- Password reset.
+- Protected routes.
+- Role-based access.
+- CORS configuration.
+- CSRF configuration where applicable.
+- Authentication error handling.
+
+Test these roles:
+
+CUSTOMER
+ADMIN
+DELIVERY_BOY
+
+Verify:
+
+- Customers cannot access admin APIs.
+- Delivery partners cannot access admin APIs.
+- Customers cannot view other customers' private information.
+- Delivery partners cannot update other partners' assignments.
+- Admin endpoints require administrator authorization.
+- Invalid tokens are rejected.
+- Expired tokens are rejected.
+- Passwords are never returned in API responses.
+- Tokens are not exposed in logs.
+
+Fix all discovered authorization vulnerabilities.
+
+# 4. POSTGRESQL DATABASE AUDIT
+
+Verify the entire PostgreSQL integration.
+
+Inspect:
+
+- Database connection.
+- Connection pooling.
+- Flyway migrations.
+- Hibernate mappings.
+- Entity relationships.
+- One-to-one relationships.
+- One-to-many relationships.
+- Many-to-many relationships.
+- Foreign keys.
+- Primary keys.
+- Unique constraints.
+- Indexes.
+- Query performance.
+- Transaction isolation.
+- Database locking.
+
+Verify all major entities:
+
+- Users.
+- Customer profiles.
+- Delivery profiles.
+- Addresses.
+- Restaurants.
+- Food categories.
+- Food items.
+- Carts.
+- Cart items.
+- Orders.
+- Order items.
+- Payments.
+- Delivery assignments.
+- Delivery locations.
+- Coupons.
+- Reviews.
+- Notifications.
+
+IMPORTANT:
+
+- Use BigDecimal for monetary calculations.
+- Prevent invalid negative prices and quantities.
+- Preserve historical order prices.
+- Prevent duplicate order creation.
+- Prevent duplicate payment processing.
+- Protect against concurrent order updates.
+- Use proper transaction boundaries.
+
+Run migration and repository tests.
+
+Never drop tables, truncate data, reset the database, or delete existing records without explicit permission.
+
+# 5. REDIS INTEGRATION AUDIT
+
+Verify actual Redis integration.
+
+Check:
+
+- Redis connectivity.
+- Connection configuration.
+- Serialization.
+- Cache key design.
+- Cache expiration.
+- Cache invalidation.
+- Cache consistency.
+- Redis failure handling.
+
+Test:
+
+1. Request popular food data.
+2. Verify database retrieval on cache miss.
+3. Verify cache creation.
+4. Request the same data again.
+5. Verify cache retrieval.
+6. Update food through admin.
+7. Verify invalidation.
+8. Verify updated food data is returned.
+
+Ensure Redis is genuinely used by application services.
+
+Do not simply verify that the Redis container is running.
+
+PostgreSQL must remain the source of truth.
+
+# 6. KAFKA INTEGRATION AUDIT
+
+Inspect the complete Kafka implementation.
+
+Verify:
+
+- Broker connectivity.
+- Producer configuration.
+- Consumer configuration.
+- Bootstrap server settings.
+- Topic configuration.
+- Serialization.
+- Deserialization.
+- Consumer groups.
+- Event processing.
+- Retry strategy.
+- Dead-letter topics.
+- Duplicate event handling.
+- Consumer error handling.
+- Outbox pattern.
+- Event consistency.
+
+Test these event workflows:
+
+- order.created
+- order.confirmed
+- order.status.updated
+- delivery.assigned
+- delivery.completed
+- payment.completed
+- notification.requested
+
+Test the complete order event lifecycle.
+
+Verify that:
+
+1. PostgreSQL transaction commits successfully.
+2. Outbox event is saved reliably.
+3. Kafka event is published.
+4. Consumer receives the event.
+5. Event is processed.
+6. Notification or assignment is generated.
+7. Duplicate events do not create duplicate business operations.
+
+Fix all real Kafka integration problems.
+
+Do not mark Kafka as working simply because its broker starts.
+
+# 7. ELASTICSEARCH AUDIT
+
+Inspect Elasticsearch integration.
+
+Verify:
+
+- Elasticsearch connectivity.
+- Index configuration.
+- Index mappings.
+- Food indexing.
+- Food updating.
+- Food deletion.
+- Search functionality.
+- Fuzzy search.
+- Autocomplete.
+- Category filters.
+- Price filters.
+- Sorting.
+- Pagination.
+- Reindexing.
+
+Test:
+
+1. Create food through admin.
+2. Verify food appears in Elasticsearch.
+3. Search for the food.
+4. Update the food.
+5. Verify updated information.
+6. Delete the food.
+7. Verify deleted food is no longer searchable.
+
+Ensure PostgreSQL is the source of truth.
+
+Fix synchronization problems.
+
+# 8. CUSTOMER APPLICATION TESTING
+
+Test the complete customer journey.
+
+AUTHENTICATION:
+- Register.
+- Login.
+- Logout.
+- Refresh token.
+- Profile update.
+- Password reset.
+
+FOOD DISCOVERY:
+- Browse food.
+- Search food.
+- Filter categories.
+- Sort by price.
+- View food details.
+- Check availability.
+
+CART:
+- Add food.
+- Remove food.
+- Increase quantity.
+- Decrease quantity.
+- Calculate subtotal.
+- Apply coupons.
+- Calculate taxes.
+- Calculate delivery charges.
+
+CHECKOUT:
+- Select address.
+- Add address.
+- Select payment method.
+- Place order.
+- Verify order confirmation.
+
+ORDER MANAGEMENT:
+- View current orders.
+- View order history.
+- Cancel eligible orders.
+- View order details.
+- Download invoice.
+- Submit review after delivery.
+
+Verify frontend and backend integration for every feature.
+
+# 9. ADMIN DASHBOARD TESTING
+
+Verify:
+
+- Admin authentication.
+- Dashboard statistics.
+- Revenue analytics.
+- Total order statistics.
+- Customer statistics.
+- Food management.
+- Category management.
+- Food image upload.
+- Customer management.
+- Delivery partner management.
+- Order management.
+- Delivery assignment.
+- Order status updates.
+
+Perform actual CRUD operations.
+
+Verify that every operation updates PostgreSQL and the corresponding Redis cache and Elasticsearch index when required.
+
+Check that analytics use real database data.
+
+# 10. DELIVERY PARTNER TESTING
+
+Verify:
+
+- Delivery partner authentication.
+- Profile management.
+- Online/offline status.
+- New assignment notifications.
+- Accept assignment.
+- Reject assignment.
+- Pickup order.
+- Out for delivery.
+- Complete delivery.
+- Failed delivery.
+- Delivery history.
+- Earnings.
+
+Verify authorization for every delivery operation.
+
+Ensure that one delivery partner cannot access another partner's private delivery information.
+
+# 11. LIVE ORDER TRACKING AUDIT
+
+Inspect the complete WebSocket implementation.
+
+Verify:
+
+- WebSocket connection.
+- Authentication.
+- Subscription authorization.
+- Message serialization.
+- Location broadcasting.
+- Order status updates.
+- GPS permission.
+- Location update validation.
+- Reconnection.
+- Disconnection handling.
+- Multiple connected customers.
+- Unauthorized subscription prevention.
+
+Test this workflow:
+
+1. Customer places an order.
+2. Admin confirms the order.
+3. Delivery partner accepts the assignment.
+4. Delivery partner shares GPS location.
+5. Backend receives location.
+6. Customer receives real-time location.
+7. Customer sees the updated map marker.
+8. Delivery partner updates order status.
+9. Customer sees updated delivery progress.
+
+Use actual browser GPS when available.
+
+Use a documented development simulator only for testing when physical GPS is unavailable.
+
+Do not use fake hardcoded tracking in production.
+
+# 12. PAYMENT AND ORDER EDGE CASES
+
+Test:
+
+- Cash on Delivery.
+- Successful Razorpay test payment.
+- Failed payment.
+- Invalid payment signature.
+- Duplicate payment callback.
+- Payment timeout.
+- Duplicate order request.
+- Multiple simultaneous orders.
+- Out-of-stock food.
+- Invalid coupon.
+- Expired coupon.
+- Order cancellation.
+- Delivery partner rejection.
+- Delivery reassignment.
+- Failed delivery.
+- Invalid order status transition.
+
+Prevent:
+
+- Duplicate orders.
+- Duplicate charges.
+- Invalid order totals.
+- Unauthorized refunds.
+- Payment status manipulation.
+- Invalid order state transitions.
+
+All important payment verification must happen on the backend.
+
+# 13. FRONTEND UI/UX QUALITY AUDIT
+
+Inspect every page, component, form, modal and dashboard.
+
+Maintain the existing FOODORA brand identity and established design system.
+
+Color palette:
+
+Primary: #FF6B35
+Secondary: #202124
+Background: #FAF9F6
+Surface: #FFFFFF
+Accent: #2E9D68
+Muted: #777777
+
+Fix:
+
+- Broken layouts.
+- Incorrect spacing.
+- Typography inconsistencies.
+- Unresponsive components.
+- Broken routes.
+- Broken navigation.
+- Incorrect button actions.
+- Broken forms.
+- TypeScript errors.
+- React rendering errors.
+- Console errors.
+- Incorrect API responses.
+- Missing loading states.
+- Missing error states.
+- Missing empty states.
+- Broken images.
+- Modal problems.
+- Dropdown problems.
+- Mobile layout problems.
+
+Test at:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Make sure all visible buttons and interactive elements perform their intended actions.
+
+Do not redesign already working pages unnecessarily.
+
+Preserve the established design while improving weak or inconsistent areas.
+
+# 14. FRONTEND BUILD AND CODE QUALITY
+
+Inspect:
+
+- package.json.
+- Dependency versions.
+- TypeScript configuration.
+- Vite configuration.
+- Tailwind configuration.
+- React Router.
+- Axios interceptors.
+- Authentication state.
+- Zustand stores.
+- TanStack Query.
+- React Hook Form.
+- Zod schemas.
+
+Run:
+
+npm install
+
+npm run build
+
+npm run lint
+
+Fix:
+
+- TypeScript compilation errors.
+- ESLint errors.
+- Missing imports.
+- Incorrect types.
+- Unused variables.
+- Broken hooks.
+- Invalid state management.
+- Memory leaks.
+- Unnecessary rerenders.
+- Incorrect API handling.
+
+Do not use broad TypeScript any types as a shortcut to bypass errors.
+
+# 15. DOCKER AND INFRASTRUCTURE AUDIT
+
+Inspect the existing Docker Compose setup.
+
+Verify:
+
+- PostgreSQL.
+- Redis.
+- Kafka.
+- Elasticsearch.
+- Spring Boot.
+- React frontend.
+- Container networking.
+- Environment variables.
+- Health checks.
+- Persistent volumes.
+- Port mappings.
+- Service dependencies.
+- Container logs.
+
+Verify that every service can communicate with the correct dependencies.
+
+Check host-versus-container connection addresses.
+
+IMPORTANT: My Docker Desktop contains other projects and existing containers.
+
+NEVER run:
+
+- docker system prune
+- docker volume prune
+- docker compose down -v
+- docker rm -f against unrelated containers
+- Commands that delete shared volumes or existing application data
+
+Do not delete or recreate existing databases without permission.
+
+Use project-specific container names, volumes, and networks.
+
+Before changing infrastructure, inspect its current state.
+
+# 16. PERFORMANCE OPTIMIZATION
+
+Improve:
+
+- Slow PostgreSQL queries.
+- N+1 queries.
+- Missing database indexes.
+- Redis caching.
+- API response times.
+- Pagination.
+- Frontend rendering.
+- Image loading.
+- WebSocket connection management.
+- Kafka processing.
+- Elasticsearch search queries.
+- Logging.
+- Exception handling.
+
+Remove unnecessary duplicate code, unused dependencies and dead components where safe.
+
+Do not sacrifice functionality or security for performance.
+
+# 17. AUTOMATED TESTING
+
+Use:
+
+BACKEND:
+- JUnit 5.
+- Mockito.
+- Spring Boot Test.
+- MockMvc.
+- Testcontainers where practical.
+
+FRONTEND:
+- Vitest.
+- React Testing Library.
+- TypeScript.
+- ESLint.
+
+END-TO-END:
+- Playwright if available.
+
+Implement and run tests for:
+
+- Authentication.
+- Role authorization.
+- Food CRUD.
+- Cart operations.
+- Order creation.
+- Payment verification.
+- Delivery assignment.
+- Order status changes.
+- Kafka event handling.
+- Redis caching.
+- Elasticsearch search.
+- WebSocket tracking.
+
+Use isolated test databases and test infrastructure.
+
+Do not run destructive tests against production or shared data.
+
+# 18. FIXING STRATEGY
+
+Follow this sequence:
+
+PHASE 1: Complete project inspection and audit.
+
+PHASE 2: Fix backend compilation and application startup.
+
+PHASE 3: Fix PostgreSQL and Flyway.
+
+PHASE 4: Fix authentication and authorization.
+
+PHASE 5: Fix frontend compilation and API integration.
+
+PHASE 6: Fix customer workflows.
+
+PHASE 7: Fix admin workflows.
+
+PHASE 8: Fix delivery partner workflows.
+
+PHASE 9: Fix Redis, Kafka and Elasticsearch.
+
+PHASE 10: Fix WebSocket and live tracking.
+
+PHASE 11: Fix payments and order edge cases.
+
+PHASE 12: Fix Docker and infrastructure.
+
+PHASE 13: Optimize performance.
+
+PHASE 14: Run complete regression and end-to-end testing.
+
+PHASE 15: Generate final verification report.
+
+After each phase:
+
+1. Save the code changes.
+2. Run relevant tests.
+3. Fix failures.
+4. Update PROJECT_PROGRESS.md.
+5. Continue only after essential checks pass.
+
+# 19. STRICT RULES
+
+- Never rebuild the application from scratch unnecessarily.
+- Never remove working features.
+- Never replace real APIs with mock responses.
+- Never use hardcoded fake production data.
+- Never ignore failing tests.
+- Never suppress errors to achieve a successful build.
+- Never expose secrets.
+- Never weaken authentication.
+- Never remove authorization checks.
+- Never delete user data.
+- Never delete Docker volumes.
+- Never mark untested functionality as working.
+- Never claim successful integration without verification.
+- Preserve the existing project structure unless a justified improvement is necessary.
+
+When an external service cannot be tested because credentials or infrastructure are unavailable, report it as NOT TESTED and explain exactly what is missing.
+
+# 20. FINAL VERIFICATION REPORT
+
+After completing all fixes, generate a detailed report.
+
+Use these status labels:
+
+PASS = Actually tested and working.
+
+FAIL = Tested and not working.
+
+NOT TESTED = Could not be verified.
+
+Report:
+
+1. Overall application status.
+2. Issues identified.
+3. Root causes.
+4. Files modified.
+5. Backend compilation.
+6. Backend unit tests.
+7. Backend integration tests.
+8. Frontend build.
+9. Frontend lint.
+10. PostgreSQL connectivity.
+11. Flyway migrations.
+12. Redis caching.
+13. Kafka event processing.
+14. Elasticsearch indexing and search.
+15. JWT authentication.
+16. Role-based authorization.
+17. Customer workflow.
+18. Admin workflow.
+19. Delivery partner workflow.
+20. Payment workflow.
+21. WebSocket tracking.
+22. Docker infrastructure.
+23. Responsive UI.
+24. Performance improvements.
+25. Remaining issues.
+
+Include the actual commands executed and their results.
+
+List all modified files and briefly explain why they were changed.
+
+Update README.md with accurate setup instructions.
+
+Update PROJECT_PROGRESS.md with the final project status.
+
+# FINAL REQUIREMENT
+
+I want my existing FOODORA application to become a fully integrated, stable, secure, responsive and professionally polished food delivery platform.
+
+Do not just find bugs.
+
+FIND THEM. IDENTIFY ROOT CAUSES. FIX THEM. REBUILD. TEST. VERIFY.
+
+Do not claim the application is production-ready unless the relevant checks have actually passed.
+
+Start by inspecting my existing workspace and proceed systematically.
+
+
+For Admin:
+Email: admin@foodora.local
+Password: Password123!
+
+
+1.first step to start project
+cd D:\FoodDeliveryApplication
+docker compose up -d postgres
+
+Verify its running:
+
+docker ps --filter "name=foodora-postgres"
+
+2.start backend
+
+cd D:\FoodDeliveryApplication\backend
+mvn spring-boot:run
+
+3.start frontend
+
+cd D:\FoodDeliveryApplication\frontend
+npm run dev
+
+Test Accounts:-
+
+Customer:
+customer@foodora.local
+Password123!
+
+Admin:
+admin@foodora.local
+Password123!
+
+Delivery Partner:
+delivery@foodora.local
+Password123!
